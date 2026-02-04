@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elphor — российский бренд бытовой техники. Надёжность, качество и 3 года гарантии на всю продукцию.">
+    <title>Elphor — Бытовая техника</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #B22234;
+            --primary-dark: #0D1B2A;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F7;
+            --text-gray: #6B7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--primary-dark);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo svg {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .header-contacts {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header-phone {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .header-phone:hover {
+            color: var(--primary-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--primary-dark);
+        }
+
+        .hero-text h1 span {
+            color: var(--primary-red);
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #9a1d2c;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(178, 34, 52, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-dark);
+            border: 2px solid var(--primary-dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-badge {
+            position: relative;
+        }
+
+        .guarantee-badge {
+            width: 320px;
+            height: 320px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .feature-card {
+            padding: 40px;
+            background: var(--light-gray);
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-red);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .feature-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--white);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 30px;
+        }
+
+        .about-text h2 span {
+            color: var(--primary-red);
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--primary-red);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        /* Guarantee Section */
+        .guarantee {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-red) 0%, #9a1d2c 100%);
+            color: var(--white);
+        }
+
+        .guarantee-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .guarantee-text h2 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+
+        .guarantee-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            opacity: 0.95;
+            margin-bottom: 16px;
+        }
+
+        .guarantee-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .guarantee-list li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .guarantee-list li:last-child {
+            border-bottom: none;
+        }
+
+        .guarantee-list svg {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .guarantee-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .guarantee-visual svg {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Stores Section */
+        .stores {
+            padding: 100px 0;
+            background: var(--light-gray);
+        }
+
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .store-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .store-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-color: var(--primary-red);
+        }
+
+        .store-logo {
+            height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .store-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .store-card p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .store-link {
+            color: var(--primary-red);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .store-link svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s;
+        }
+
+        .store-card:hover .store-link svg {
+            transform: translateX(5px);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .contact-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--primary-red);
+        }
+
+        .contact-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .contact-card a {
+            color: var(--primary-red);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            transition: opacity 0.3s;
+        }
+
+        .contact-card a:hover {
+            opacity: 0.8;
+        }
+
+        .contact-card p {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-brand .logo-text {
+            color: var(--white);
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            font-size: 14px;
+            max-width: 300px;
+        }
+
+        .footer-links h4,
+        .footer-contacts h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a,
+        .footer-contacts a {
+            display: block;
+            color: var(--white);
+            opacity: 0.7;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover,
+        .footer-contacts a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            opacity: 0.5;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content,
+            .about-content,
+            .guarantee-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .guarantee-badge {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-contacts {
+                display: none;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .section-title h2,
+            .about-text h2,
+            .guarantee-text h2 {
+                font-size: 32px;
+            }
+
+            .stores-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 12C8 9.79086 9.79086 8 12 8H24C26.2091 8 28 9.79086 28 12C28 14.2091 26.2091 16 24 16H12C9.79086 16 8 14.2091 8 12Z" fill="#B22234"/>
+                        <path d="M18 25C18 22.7909 19.7909 21 22 21H38C40.2091 21 42 22.7909 42 25C42 27.2091 40.2091 29 38 29H22C19.7909 29 18 27.2091 18 25Z" fill="#B22234"/>
+                        <path d="M8 38C8 35.7909 9.79086 34 12 34H24C26.2091 34 28 35.7909 28 38C28 40.2091 26.2091 42 24 42H12C9.79086 42 8 40.2091 8 38Z" fill="#B22234"/>
+                    </svg>
+                    <span class="logo-text">Elphor</span>
+                </div>
+                <div class="header-contacts">
+                    <a href="tel:+79611625175" class="header-phone">+7 961 162-51-75</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Бытовая техника <span>Elphor</span></h1>
+                    <p>Российский бренд, сфокусированный на надёжности и практичности. Техника, которая работает стабильно день за днём.</p>
+                    <div class="hero-buttons">
+                        <a href="https://www.wildberries.ru/seller/250083030" class="btn btn-primary" target="_blank">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg>
+                            Купить на Wildberries
+                        </a>
+                        <a href="https://www.ozon.ru/seller/elphor-3164122/" class="btn btn-secondary" target="_blank">
+                            Смотреть на Ozon
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-badge">
+                        <svg class="guarantee-badge" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="badgeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#B22234"/>
+                                    <stop offset="100%" style="stop-color:#9a1d2c"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M100 10 L175 50 L175 150 L100 190 L25 150 L25 50 Z" fill="url(#badgeGradient)" stroke="#B22234" stroke-width="2"/>
+                            <path d="M100 25 L160 58 L160 142 L100 175 L40 142 L40 58 Z" fill="none" stroke="white" stroke-width="2" opacity="0.5"/>
+                            <text x="100" y="95" text-anchor="middle" fill="white" font-family="Lato, sans-serif" font-size="52" font-weight="900">3</text>
+                            <text x="100" y="125" text-anchor="middle" fill="white" font-family="Lato, sans-serif" font-size="18" font-weight="700">ГОДА</text>
+                            <text x="100" y="150" text-anchor="middle" fill="white" font-family="Lato, sans-serif" font-size="14" font-weight="400">гарантия</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему Elphor</h2>
+                <p>Мы создаём технику, которая отвечает реальным потребностям и остаётся доступной</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                    </div>
+                    <h3>Надёжность</h3>
+                    <p>Особое внимание к качеству сборки и долговечности. Техника стабильно работает в повседневной жизни.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+                    </div>
+                    <h3>Продуманные решения</h3>
+                    <p>Понятный функционал без избыточных деталей. Только то, что действительно нужно.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                    </div>
+                    <h3>Честная цена</h3>
+                    <p>Взвешенный баланс цены и возможностей. Качество, которое не требует переплаты.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Российский бренд <span>Elphor</span></h2>
+                    <p>Мы разрабатываем технику, которая отвечает реальным потребностям и остаётся доступной по разумной цене.</p>
+                    <p>В основе подхода Elphor — надёжность, понятный функционал и продуманные решения без избыточных деталей.</p>
+                    <p>Elphor — это взвешенный выбор для тех, кто ценит удобство, надёжность и честный баланс цены и возможностей.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">года гарантии</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">RU</span>
+                        <span class="stat-label">российский бренд</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">техподдержка</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2</span>
+                        <span class="stat-label">маркетплейса</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee">
+        <div class="container">
+            <div class="guarantee-content">
+                <div class="guarantee-text">
+                    <h2>Гарантия 3 года на всю технику</h2>
+                    <p>Мы уделяем особое внимание качеству сборки и долговечности техники, поэтому с уверенностью предоставляем расширенную гарантию.</p>
+                    <ul class="guarantee-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Официальная гарантия от производителя
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Бесплатный ремонт или замена
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Оперативная техническая поддержка
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Сервисное обслуживание по всей России
+                        </li>
+                    </ul>
+                </div>
+                <div class="guarantee-visual">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="90" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="2"/>
+                        <circle cx="100" cy="100" r="70" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="1"/>
+                        <path d="M100 30 L108 70 L150 70 L115 95 L128 135 L100 110 L72 135 L85 95 L50 70 L92 70 Z" fill="white" opacity="0.9"/>
+                        <text x="100" y="175" text-anchor="middle" fill="white" font-family="Lato, sans-serif" font-size="14" font-weight="700">КАЧЕСТВО</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stores Section -->
+    <section class="stores">
+        <div class="container">
+            <div class="section-title">
+                <h2>Где купить</h2>
+                <p>Техника Elphor доступна на крупнейших маркетплейсах России</p>
+            </div>
+            <div class="stores-grid">
+                <a href="https://www.wildberries.ru/seller/250083030" class="store-card" target="_blank">
+                    <svg class="store-logo" viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="50" rx="8" fill="#CB11AB"/>
+                        <text x="100" y="33" text-anchor="middle" fill="white" font-family="Lato, sans-serif" font-size="18" font-weight="700">Wildberries</text>
+                    </svg>
+                    <h3>Wildberries</h3>
+                    <p>Быстрая доставка по всей России</p>
+                    <span class="store-link">
+                        Перейти в магазин
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </span>
+                </a>
+                <a href="https://www.ozon.ru/seller/elphor-3164122/" class="store-card" target="_blank">
+                    <svg class="store-logo" viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="50" rx="8" fill="#005BFF"/>
+                        <text x="100" y="33" text-anchor="middle" fill="white" font-family="Lato, sans-serif" font-size="18" font-weight="700">OZON</text>
+                    </svg>
+                    <h3>Ozon</h3>
+                    <p>Удобная оплата и возврат</p>
+                    <span class="store-link">
+                        Перейти в магазин
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Контакты</h2>
+                <p>Служба поддержки Elphor всегда готова помочь</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    </div>
+                    <h3>Телефон</h3>
+                    <a href="tel:+79611625175">+7 961 162-51-75</a>
+                    <p>Техническая поддержка</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <h3>Email</h3>
+                    <a href="mailto:dmitriy.sekachev@yandex.ru">dmitriy.sekachev@yandex.ru</a>
+                    <p>Для вопросов и предложений</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    </div>
+                    <h3>Время работы</h3>
+                    <a href="#">Ежедневно</a>
+                    <p>9:00 — 21:00 (МСК)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+                            <path d="M8 12C8 9.79086 9.79086 8 12 8H24C26.2091 8 28 9.79086 28 12C28 14.2091 26.2091 16 24 16H12C9.79086 16 8 14.2091 8 12Z" fill="#B22234"/>
+                            <path d="M18 25C18 22.7909 19.7909 21 22 21H38C40.2091 21 42 22.7909 42 25C42 27.2091 40.2091 29 38 29H22C19.7909 29 18 27.2091 18 25Z" fill="#B22234"/>
+                            <path d="M8 38C8 35.7909 9.79086 34 12 34H24C26.2091 34 28 35.7909 28 38C28 40.2091 26.2091 42 24 42H12C9.79086 42 8 40.2091 8 38Z" fill="#B22234"/>
+                        </svg>
+                        <span class="logo-text">Elphor</span>
+                    </div>
+                    <p>Российский бренд бытовой техники. Надёжность, практичность и честная цена.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Магазины</h4>
+                    <a href="https://www.wildberries.ru/seller/250083030" target="_blank">Wildberries</a>
+                    <a href="https://www.ozon.ru/seller/elphor-3164122/" target="_blank">Ozon</a>
+                </div>
+                <div class="footer-contacts">
+                    <h4>Контакты</h4>
+                    <a href="tel:+79611625175">+7 961 162-51-75</a>
+                    <a href="mailto:dmitriy.sekachev@yandex.ru">dmitriy.sekachev@yandex.ru</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Elphor. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
